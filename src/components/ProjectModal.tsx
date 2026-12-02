@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 
@@ -34,6 +35,17 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  useEffect(() => {
+    if (!project) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [project]);
+
   if (!project) return null;
 
   return (
@@ -41,24 +53,65 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       <div
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/80 backdrop-blur-md transition-colors duration-300"
         dir="rtl"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onClose();
+        }}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-dialog-title"
+          aria-describedby="project-dialog-description"
+          tabIndex={-1}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              onClose();
+              return;
+            }
+
+            if (event.key !== "Tab") return;
+
+            const focusableElements =
+              event.currentTarget.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+              );
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            if (event.shiftKey && document.activeElement === firstElement) {
+              event.preventDefault();
+              lastElement?.focus();
+            } else if (
+              !event.shiftKey &&
+              document.activeElement === lastElement
+            ) {
+              event.preventDefault();
+              firstElement?.focus();
+            }
+          }}
           className="relative w-full max-w-2xl p-6 md:p-8 rounded-3xl bg-white dark:bg-neutral-900 border border-gray-200 dark:border-white/15 shadow-2xl text-gray-900 dark:text-white overflow-hidden transition-colors duration-300"
         >
           <button
             onClick={onClose}
             aria-label="بستن پنجره"
+            autoFocus
             className="absolute top-5 left-5 p-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/15 transition-all text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
           >
             <X className="w-5 h-5" />
           </button>
-          <h3 className="text-2xl font-black mb-3 bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
+          <h2
+            id="project-dialog-title"
+            className="text-2xl font-black mb-3 bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400"
+          >
             {project.title}
-          </h3>
-          <p className="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed mb-6">
+          </h2>
+          <p
+            id="project-dialog-description"
+            className="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed mb-6"
+          >
             {project.fullDetails || project.description}
           </p>
           <div className="flex flex-wrap gap-2 mb-8">

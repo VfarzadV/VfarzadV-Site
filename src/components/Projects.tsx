@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, FolderGit2 } from "lucide-react";
 import ProjectModal from "./ProjectModal";
@@ -73,6 +73,14 @@ const projects: Project[] = [
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const projectTrigger = useRef<HTMLButtonElement | null>(null);
+  const closeProject = useCallback(() => setSelectedProject(null), []);
+
+  useEffect(() => {
+    if (!selectedProject) {
+      projectTrigger.current?.focus();
+    }
+  }, [selectedProject]);
 
   return (
     <section
@@ -98,7 +106,7 @@ export default function Projects() {
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg max-w-xl font-light">
               نگاهی به برخی از جدیدترین و بهترین پروژه‌های متن‌باز من که در
-              گیت‌هاب توسعه داده‌ام. (روی کارت‌ها کلیک کنید)
+              گیت‌هاب توسعه داده‌ام.
             </p>
           </motion.div>
           <motion.a
@@ -120,14 +128,13 @@ export default function Projects() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
-              onClick={() => setSelectedProject(project)}
-              className={`group relative p-6 rounded-3xl backdrop-blur-xl bg-white/80 dark:bg-[#09090b]/50 border border-gray-200 dark:border-white/10 hover:-translate-y-2 transition-all duration-500 flex flex-col h-full cursor-pointer shadow-lg dark:shadow-none ${project.border}`}
+              className={`group relative p-6 rounded-3xl backdrop-blur-xl bg-white/80 dark:bg-[#09090b]/50 border border-gray-200 dark:border-white/10 hover:-translate-y-2 transition-all duration-500 flex flex-col h-full shadow-lg dark:shadow-none ${project.border}`}
             >
               <div
                 className={`absolute inset-0 bg-linear-to-r ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl -z-10`}
@@ -140,8 +147,7 @@ export default function Projects() {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  aria-label="GitHub Repository"
+                  aria-label={`مخزن ${project.title} در گیت‌هاب`}
                   className="p-2.5 rounded-full bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 transition-colors border border-gray-200 dark:border-transparent hover:border-gray-300 dark:hover:border-white/10"
                 >
                   <ExternalLink className="w-5 h-5" />
@@ -166,13 +172,24 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
-            </motion.div>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  projectTrigger.current = event.currentTarget;
+                  setSelectedProject(project);
+                }}
+                className="mt-5 self-start rounded-lg text-sm font-medium text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-200"
+              >
+                جزئیات پروژه
+              </button>
+            </motion.article>
           ))}
         </div>
       </div>
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={closeProject}
       />
     </section>
   );

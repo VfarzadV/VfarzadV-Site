@@ -6,6 +6,7 @@ import { ArrowLeft, Code2, Sparkles, Terminal, Cpu, Zap } from "lucide-react";
 export default function Hero() {
   return (
     <section
+      id="about"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-10 bg-gray-50 dark:bg-[#09090b] transition-colors duration-300"
       dir="rtl"
     >
@@ -181,7 +182,7 @@ export default function Hero() {
                     پرفورمنس
                   </p>
                   <p className="text-sm font-bold text-gray-900 dark:text-white">
-                    100 / 100
+                    تمرکز بر بهینه‌سازی
                   </p>
                 </div>
               </div>

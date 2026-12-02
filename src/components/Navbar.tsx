@@ -6,7 +6,7 @@ import { Code2, Mail, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
-  { name: "درباره من", href: "#" },
+  { name: "درباره من", href: "#about" },
   { name: "نمونه‌کارها", href: "#projects" },
   { name: "مهارت‌ها", href: "#skills" },
   { name: "ارتباط", href: "#contact" },
@@ -22,15 +22,22 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="fixed top-6 inset-x-0 z-50 max-w-5xl mx-auto px-6"
     >
-      <nav className="flex items-center justify-between px-6 py-4 rounded-full backdrop-blur-xl bg-white/70 dark:bg-white/3 border border-gray-200/80 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-colors duration-300">
-        <div className="flex items-center gap-3 font-black text-xl text-gray-900 dark:text-white group cursor-pointer">
+      <nav
+        aria-label="منوی اصلی"
+        className="flex items-center justify-between px-6 py-4 rounded-full backdrop-blur-xl bg-white/70 dark:bg-white/3 border border-gray-200/80 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-colors duration-300"
+      >
+        <a
+          href="#about"
+          aria-label="VfarzadV، صفحه اصلی"
+          className="flex items-center gap-3 font-black text-xl text-gray-900 dark:text-white group"
+        >
           <div className="p-2.5 rounded-xl bg-linear-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/20 text-blue-600 dark:text-blue-400 group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300">
             <Code2 className="w-5 h-5" />
           </div>
           <span className="tracking-tight bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
             VfarzadV
           </span>
-        </div>
+        </a>
         <div className="hidden md:flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300">
           {navItems.map((item) => (
             <a
@@ -70,7 +77,9 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
+            aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
+            aria-expanded={isOpen}
+            aria-controls={isOpen ? "mobile-navigation" : undefined}
             className="md:hidden p-2.5 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all duration-300"
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -84,6 +93,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
+            id="mobile-navigation"
+            role="navigation"
+            aria-label="منوی موبایل"
             className="md:hidden mt-3 p-5 rounded-3xl backdrop-blur-2xl bg-white/90 dark:bg-neutral-900/90 border border-gray-200 dark:border-white/10 shadow-2xl flex flex-col gap-3 transition-colors duration-300"
           >
             {navItems.map((item) => (
@@ -101,6 +113,7 @@ export default function Navbar() {
                 href="https://github.com/VfarzadV"
                 target="_blank"
                 rel="noreferrer"
+                aria-label="گیت‌هاب VfarzadV"
                 className="p-3 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -109,6 +122,7 @@ export default function Navbar() {
               </a>
               <a
                 href="mailto:farzadvatandoust.ps@gmail.com"
+                aria-label="ارسال ایمیل"
                 className="p-3 rounded-full bg-linear-to-r from-blue-600 to-indigo-600 text-white shadow-md"
               >
                 <Mail className="w-5 h-5" />
