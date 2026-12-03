@@ -104,7 +104,7 @@ export default function Contact() {
                 {method.title}
               </h3>
               <p
-                className="text-gray-500 dark:text-gray-400 font-outfit text-sm group-hover:text-gray-900 dark:group-hover:text-white transition-colors"
+                className="max-w-full break-all text-gray-500 dark:text-gray-400 font-outfit text-sm group-hover:text-gray-900 dark:group-hover:text-white transition-colors"
                 dir="ltr"
               >
                 {method.value}

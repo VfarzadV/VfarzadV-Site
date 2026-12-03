@@ -118,7 +118,7 @@ export default function Projects() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
-            className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gray-100 dark:bg-white/3 border border-gray-200 dark:border-white/10 text-gray-800 dark:text-white hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all duration-300 group whitespace-nowrap w-fit shadow-xs"
+            className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gray-100 dark:bg-white/3 border border-gray-200 dark:border-white/10 text-gray-800 dark:text-white hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all duration-300 group w-fit max-w-full whitespace-normal break-all sm:whitespace-nowrap sm:break-normal shadow-xs"
           >
             <GithubIcon className="w-5 h-5 text-gray-600 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors" />
             <span className="font-outfit font-medium tracking-wider">

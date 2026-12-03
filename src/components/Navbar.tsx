@@ -20,18 +20,18 @@ export default function Navbar() {
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-6 inset-x-0 z-50 max-w-5xl mx-auto px-6"
+      className="fixed top-6 inset-x-0 z-50 max-w-5xl mx-auto px-3 sm:px-6"
     >
       <nav
         aria-label="منوی اصلی"
-        className="flex items-center justify-between px-6 py-4 rounded-full backdrop-blur-xl bg-white/70 dark:bg-white/3 border border-gray-200/80 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-colors duration-300"
+        className="flex items-center justify-between px-3 py-3 sm:px-6 sm:py-4 rounded-full backdrop-blur-xl bg-white/70 dark:bg-white/3 border border-gray-200/80 dark:border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-colors duration-300"
       >
         <a
           href="#about"
           aria-label="VfarzadV، صفحه اصلی"
-          className="flex items-center gap-3 font-black text-xl text-gray-900 dark:text-white group"
+          className="flex items-center gap-2 sm:gap-3 font-black text-xl text-gray-900 dark:text-white group"
         >
-          <div className="p-2.5 rounded-xl bg-linear-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/20 text-blue-600 dark:text-blue-400 group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300">
+          <div className="p-2 sm:p-2.5 rounded-xl bg-linear-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/20 text-blue-600 dark:text-blue-400 group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all duration-300">
             <Code2 className="w-5 h-5" />
           </div>
           <span className="tracking-tight bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
@@ -49,7 +49,7 @@ export default function Navbar() {
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden sm:flex items-center gap-3">
             <a
               href="https://github.com/VfarzadV"
@@ -80,7 +80,7 @@ export default function Navbar() {
             aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
             aria-expanded={isOpen}
             aria-controls={isOpen ? "mobile-navigation" : undefined}
-            className="md:hidden p-2.5 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all duration-300"
+            className="md:hidden p-2 sm:p-2.5 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all duration-300"
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

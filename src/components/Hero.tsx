@@ -42,12 +42,12 @@ export default function Hero() {
         }}
         className="absolute bottom-1/4 -left-10 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"
       />
-      <div className="container relative z-10 mx-auto px-20 grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-12 xl:px-20 grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="space-y-8 text-right"
+          className="space-y-6 sm:space-y-8 text-right"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -60,7 +60,7 @@ export default function Hero() {
               توسعه‌دهنده فرانت‌اند و نرم افزار
             </span>
           </motion.div>
-          <h1 className="text-5xl lg:text-6xl font-black leading-[1.2] text-gray-900 dark:text-white drop-shadow-lg">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] text-gray-900 dark:text-white drop-shadow-lg">
             خلق رابط‌های <br />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400">
               سریع، شیک و ماندگار
@@ -104,7 +104,7 @@ export default function Hero() {
           className="relative"
           dir="ltr"
         >
-          <div className="css-float-animation w-full rounded-3xl backdrop-blur-2xl bg-white/80 dark:bg-[#09090b]/80 border border-gray-200 dark:border-white/10 p-7 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden group">
+          <div className="css-float-animation w-full rounded-3xl backdrop-blur-2xl bg-white/80 dark:bg-[#09090b]/80 border border-gray-200 dark:border-white/10 p-4 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden group">
             <div className="absolute inset-0 bg-linear-to-br from-blue-500/10 via-transparent to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             <div className="flex items-center justify-between pb-5 border-b border-gray-200 dark:border-white/10 mb-5 relative z-10">
               <div className="flex items-center gap-2.5">
@@ -116,7 +116,7 @@ export default function Hero() {
                 <Terminal className="w-3.5 h-3.5" /> config.ts
               </span>
             </div>
-            <div className="font-mono text-[15px] leading-loose space-y-1 text-left relative z-10">
+            <div className="font-mono text-xs sm:text-[15px] leading-loose space-y-1 text-left relative z-10">
               <p className="text-purple-600 dark:text-purple-400">
                 <span className="text-pink-600 dark:text-pink-500">const</span>{" "}
                 <span className="text-blue-600 dark:text-blue-400">
@@ -170,10 +170,10 @@ export default function Hero() {
               <p className="text-purple-600 dark:text-purple-400">&#125;;</p>
             </div>
             <div
-              className="grid grid-cols-2 gap-4 pt-6 mt-2 relative z-10"
+              className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 sm:gap-4 pt-6 mt-2 relative z-10"
               dir="rtl"
             >
-              <div className="p-4 rounded-2xl bg-gray-50/50 dark:bg-white/2 border border-gray-200/60 dark:border-white/5 flex items-center gap-4 hover:bg-gray-100/80 dark:hover:bg-white/5 transition-colors">
+              <div className="p-3 sm:p-4 rounded-2xl bg-gray-50/50 dark:bg-white/2 border border-gray-200/60 dark:border-white/5 flex items-center gap-3 sm:gap-4 hover:bg-gray-100/80 dark:hover:bg-white/5 transition-colors">
                 <div className="p-2.5 rounded-xl bg-yellow-500/10 border border-yellow-500/20 shrink-0">
                   <Zap className="w-5 h-5 text-yellow-500 dark:text-yellow-400" />
                 </div>
@@ -186,7 +186,7 @@ export default function Hero() {
                   </p>
                 </div>
               </div>
-              <div className="p-4 rounded-2xl bg-gray-50/50 dark:bg-white/2 border border-gray-200/60 dark:border-white/5 flex items-center gap-4 hover:bg-gray-100/80 dark:hover:bg-white/5 transition-colors">
+              <div className="p-3 sm:p-4 rounded-2xl bg-gray-50/50 dark:bg-white/2 border border-gray-200/60 dark:border-white/5 flex items-center gap-3 sm:gap-4 hover:bg-gray-100/80 dark:hover:bg-white/5 transition-colors">
                 <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 shrink-0">
                   <Cpu className="w-5 h-5 text-blue-500 dark:text-blue-400" />
                 </div>
