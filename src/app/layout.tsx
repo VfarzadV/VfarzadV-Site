@@ -24,20 +24,9 @@ export const metadata: Metadata = {
     template: "%s | فرزاد وطن‌دوست",
   },
   description:
-    "فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند در تهران؛ سازنده رابط‌های کاربری مدرن با React، Next.js و TypeScript. نمونه‌کارها و راه‌های همکاری.",
-  keywords: [
-    "VfarzadV",
-    "توسعه‌دهنده فرانت‌اند",
-    "برنامه‌نویس وب",
-    "Front-end Developer",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "TypeScript",
-    "Tehran",
-  ],
-  authors: [{ name: "VfarzadV", url: "https://github.com/VfarzadV" }],
-  creator: "Farzad",
+    "فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند در تهران؛ نمونه‌کارهای طراحی و توسعه رابط‌های وب با React، Next.js و TypeScript. آماده همکاری در پروژه‌های وب.",
+  authors: [{ name: "فرزاد وطن‌دوست", url: "https://github.com/VfarzadV" }],
+  creator: "فرزاد وطن‌دوست",
   icons: {
     apple: "/apple-touch-icon.png",
   },
@@ -48,25 +37,27 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "فرزاد وطن‌دوست | توسعه‌دهنده فرانت‌اند",
-    description: "پورتفولیو و نمونه‌کارهای فرزاد وطن‌دوست در توسعه وب با React و Next.js.",
+    description:
+      "نمونه‌کارهای فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند در تهران؛ طراحی و توسعه وب با React، Next.js و TypeScript.",
     url: SITE_URL,
     siteName: "VfarzadV Portfolio",
     locale: "fa_IR",
     type: "website",
     images: [
       {
-        url: "/og-image.jpg", 
-        width: 960,
-        height: 1280,
-        alt: "VfarzadV Portfolio Preview",
+        url: "/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "فرزاد وطن‌دوست | توسعه‌دهنده فرانت‌اند",
-    description: "نمونه‌کارهای فرزاد وطن‌دوست در توسعه وب با React و Next.js.",
-    images: ["/og-image.jpg"],
+    description:
+      "نمونه‌کارهای فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند در تهران؛ طراحی و توسعه وب با React، Next.js و TypeScript.",
+    images: ["/og-preview.jpg"],
   },
   alternates: {
     canonical: "/",
@@ -92,9 +83,11 @@ export default function RootLayout({
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
-        name: "VfarzadV",
+        name: "فرزاد وطن‌دوست",
+        alternateName: "VfarzadV",
         url: SITE_URL,
-        jobTitle: "Front-end Developer",
+        jobTitle: "توسعه‌دهنده فرانت‌اند",
+        image: `${SITE_URL}/og-preview.jpg`,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Tehran",

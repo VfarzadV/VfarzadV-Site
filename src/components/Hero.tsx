@@ -61,14 +61,14 @@ export default function Hero() {
             </span>
           </motion.div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] text-gray-900 dark:text-white drop-shadow-lg">
-            خلق رابط‌های <br />
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400">
-              سریع، شیک و ماندگار
+            فرزاد وطن‌دوست
+            <span className="block text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400">
+              توسعه‌دهنده فرانت‌اند
             </span>
           </h1>
           <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed max-w-xl font-light">
-            توسعه پروژه‌های وب با معماری بهینه، رابط‌های شیشه‌ای مدرن و تجربه‌ای
-            روان با قدرت{" "}
+            خلق رابط‌های کاربری سریع، شیک و ماندگار با معماری بهینه و تجربه‌ای
+            روان به کمک{" "}
             <span className="text-gray-900 dark:text-white font-medium">
               Next.js
             </span>{" "}
