@@ -20,14 +20,21 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "فرزاد وطن‌دوست | توسعه‌دهنده فرانت‌اند",
-    template: "%s | فرزاد وطن‌دوست",
+    default: "VfarzadV",
+    template: "%s | VfarzadV",
   },
   description:
     "فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند در تهران؛ نمونه‌کارهای طراحی و توسعه رابط‌های وب با React، Next.js و TypeScript. آماده همکاری در پروژه‌های وب.",
   authors: [{ name: "فرزاد وطن‌دوست", url: "https://github.com/VfarzadV" }],
   creator: "فرزاد وطن‌دوست",
   icons: {
+    icon: [
+      {
+        url: "/pwa-192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+    ],
     apple: "/apple-touch-icon.png",
   },
   appleWebApp: {
@@ -36,11 +43,11 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   openGraph: {
-    title: "فرزاد وطن‌دوست | توسعه‌دهنده فرانت‌اند",
+    title: "VfarzadV",
     description:
       "نمونه‌کارهای فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند در تهران؛ طراحی و توسعه وب با React، Next.js و TypeScript.",
     url: SITE_URL,
-    siteName: "VfarzadV Portfolio",
+    siteName: "VfarzadV",
     locale: "fa_IR",
     type: "website",
     images: [
@@ -54,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "فرزاد وطن‌دوست | توسعه‌دهنده فرانت‌اند",
+    title: "VfarzadV",
     description:
       "نمونه‌کارهای فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند در تهران؛ طراحی و توسعه وب با React، Next.js و TypeScript.",
     images: ["/og-preview.jpg"],
@@ -76,7 +83,8 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "VfarzadV Portfolio",
+        name: "VfarzadV",
+        alternateName: "فرزاد وطن‌دوست",
         description: "نمونه کارها و مهارت‌های توسعه وب",
         inLanguage: "fa-IR",
       },
@@ -94,7 +102,11 @@ export default function RootLayout({
           addressCountry: "IR",
         },
         knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-        sameAs: ["https://github.com/VfarzadV", "https://t.me/VfarzadV"],
+        sameAs: [
+          "https://github.com/VfarzadV",
+          "https://www.instagram.com/VfarzadV/",
+          "https://t.me/VfarzadV",
+        ],
       },
     ],
   };

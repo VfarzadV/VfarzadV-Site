@@ -19,6 +19,23 @@ const GithubIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const InstagramIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <rect width="18" height="18" x="3" y="3" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M17.5 6.5h.01" />
+  </svg>
+);
+
 const contactMethods = [
   {
     title: "ایمیل",
@@ -45,6 +62,14 @@ const contactMethods = [
     href: "https://github.com/VfarzadV",
     gradient: "from-gray-500/10 to-slate-500/10",
     border: "hover:border-gray-400/50",
+  },
+  {
+    title: "اینستاگرام",
+    value: "@VfarzadV",
+    icon: <InstagramIcon className="w-6 h-6 text-pink-500 dark:text-pink-400" />,
+    href: "https://www.instagram.com/VfarzadV/",
+    gradient: "from-pink-500/10 to-purple-500/10",
+    border: "hover:border-pink-500/50",
   },
 ];
 
@@ -81,7 +106,7 @@ export default function Contact() {
             طریق راه‌های زیر با من در تماس باشید.
           </motion.p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
           {contactMethods.map((method, index) => (
             <motion.a
               key={index}

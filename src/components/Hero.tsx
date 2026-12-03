@@ -170,14 +170,14 @@ export default function Hero() {
               <p className="text-purple-600 dark:text-purple-400">&#125;;</p>
             </div>
             <div
-              className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 sm:gap-4 pt-6 mt-2 relative z-10"
+              className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 pt-6 mt-2 relative z-10"
               dir="rtl"
             >
               <div className="p-3 sm:p-4 rounded-2xl bg-gray-50/50 dark:bg-white/2 border border-gray-200/60 dark:border-white/5 flex items-center gap-3 sm:gap-4 hover:bg-gray-100/80 dark:hover:bg-white/5 transition-colors">
                 <div className="p-2.5 rounded-xl bg-yellow-500/10 border border-yellow-500/20 shrink-0">
                   <Zap className="w-5 h-5 text-yellow-500 dark:text-yellow-400" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs text-gray-500 font-medium mb-0.5">
                     پرفورمنس
                   </p>
@@ -190,7 +190,7 @@ export default function Hero() {
                 <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 shrink-0">
                   <Cpu className="w-5 h-5 text-blue-500 dark:text-blue-400" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs text-gray-500 font-medium mb-0.5">
                     معماری
                   </p>
