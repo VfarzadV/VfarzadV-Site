@@ -2,13 +2,16 @@
 
 import { motion } from "framer-motion";
 import { ArrowLeft, Code2, Sparkles, Terminal, Cpu, Zap } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 
-export default function Hero() {
+export default function Hero({ locale = "fa" }: { locale?: Locale }) {
+  const isEnglish = locale === "en";
+
   return (
     <section
       id="about"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-10 bg-gray-50 dark:bg-[#09090b] transition-colors duration-300"
-      dir="rtl"
+      dir={isEnglish ? "ltr" : "rtl"}
     >
       <style>{`
         @keyframes smoothFloat {
@@ -47,7 +50,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="space-y-6 sm:space-y-8 text-right"
+          className={`space-y-6 sm:space-y-8 ${isEnglish ? "text-left" : "text-right"}`}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -57,22 +60,25 @@ export default function Hero() {
           >
             <Sparkles className="w-4 h-4 text-blue-500 dark:text-blue-400" />
             <span className="text-blue-600 dark:text-blue-300 font-medium">
-              توسعه‌دهنده فرانت‌اند و نرم افزار
+              {isEnglish
+                ? "Front-End & Software Developer"
+                : "توسعه‌دهنده فرانت‌اند و نرم افزار"}
             </span>
           </motion.div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] text-gray-900 dark:text-white drop-shadow-lg">
-            فرزاد وطن‌دوست
+            {isEnglish ? "Farzad Vatandoust" : "فرزاد وطن‌دوست"}
             <span className="block text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400">
-              توسعه‌دهنده فرانت‌اند
+              {isEnglish ? "Front-End Developer" : "توسعه‌دهنده فرانت‌اند"}
             </span>
           </h1>
           <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed max-w-xl font-light">
-            خلق رابط‌های کاربری سریع، شیک و ماندگار با معماری بهینه و تجربه‌ای
-            روان به کمک{" "}
+            {isEnglish
+              ? "Building fast, polished, and maintainable user interfaces with a focus on performance and smooth experiences using "
+              : "خلق رابط‌های کاربری سریع، شیک و ماندگار با معماری بهینه و تجربه‌ای روان به کمک "}
             <span className="text-gray-900 dark:text-white font-medium">
               Next.js
             </span>{" "}
-            و{" "}
+            {isEnglish ? "and " : "و "}
             <span className="text-blue-600 dark:text-blue-400 font-medium">
               Tailwind CSS
             </span>
@@ -84,7 +90,7 @@ export default function Hero() {
               className="px-7 py-3.5 rounded-2xl bg-linear-to-r from-blue-600 to-indigo-600 text-white font-medium flex items-center gap-2 hover:from-blue-500 hover:to-indigo-500 transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_40px_rgba(59,130,246,0.5)] group relative overflow-hidden"
             >
               <span className="relative z-10 flex items-center gap-2">
-                مشاهده پروژه‌ها
+                {isEnglish ? "View projects" : "مشاهده پروژه‌ها"}
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1.5 transition-transform duration-300" />
               </span>
             </a>
@@ -93,7 +99,7 @@ export default function Hero() {
               className="px-7 py-3.5 rounded-2xl backdrop-blur-md bg-white/70 dark:bg-white/3 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white font-medium hover:bg-white dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all duration-300 flex items-center gap-2 group shadow-sm dark:shadow-none"
             >
               <Code2 className="w-5 h-5 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform" />
-              مهارت‌های من
+              {isEnglish ? "My skills" : "مهارت‌های من"}
             </a>
           </div>
         </motion.div>
@@ -171,7 +177,7 @@ export default function Hero() {
             </div>
             <div
               className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 pt-6 mt-2 relative z-10"
-              dir="rtl"
+              dir={isEnglish ? "ltr" : "rtl"}
             >
               <div className="p-3 sm:p-4 rounded-2xl bg-gray-50/50 dark:bg-white/2 border border-gray-200/60 dark:border-white/5 flex items-center gap-3 sm:gap-4 hover:bg-gray-100/80 dark:hover:bg-white/5 transition-colors">
                 <div className="p-2.5 rounded-xl bg-yellow-500/10 border border-yellow-500/20 shrink-0">
@@ -179,10 +185,10 @@ export default function Hero() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs text-gray-500 font-medium mb-0.5">
-                    پرفورمنس
+                    {isEnglish ? "Performance" : "پرفورمنس"}
                   </p>
                   <p className="text-sm font-bold text-gray-900 dark:text-white">
-                    تمرکز بر بهینه‌سازی
+                    {isEnglish ? "Optimization-focused" : "تمرکز بر بهینه‌سازی"}
                   </p>
                 </div>
               </div>
@@ -192,10 +198,10 @@ export default function Hero() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs text-gray-500 font-medium mb-0.5">
-                    معماری
+                    {isEnglish ? "Architecture" : "معماری"}
                   </p>
                   <p className="text-sm font-bold text-gray-900 dark:text-white">
-                    Clean Code
+                    {isEnglish ? "Clean Code" : "Clean Code"}
                   </p>
                 </div>
               </div>

@@ -1,8 +1,11 @@
 import { Vazirmatn, Outfit } from "next/font/google";
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
 import ThemeInitializer from "@/components/ThemeInitializer";
 import MotionPreferences from "@/components/MotionPreferences";
+import Navbar from "@/components/Navbar";
+import ScrollProgress from "@/components/ScrollProgress";
+import SiteHeader from "@/components/SiteHeader";
 import { SITE_URL } from "@/lib/site";
 
 const vazirmatn = Vazirmatn({
@@ -68,6 +71,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    languages: { fa: "/", en: "/en/" },
   },
 };
 
@@ -131,7 +135,12 @@ export default function RootLayout({
         >
           رفتن به محتوای اصلی
         </a>
-        <MotionPreferences>{children}</MotionPreferences>
+        <MotionPreferences>
+          <ScrollProgress locale="fa" />
+          <SiteHeader locale="fa" />
+          <Navbar locale="fa" />
+          <div className="lg:pl-16">{children}</div>
+        </MotionPreferences>
       </body>
     </html>
   );

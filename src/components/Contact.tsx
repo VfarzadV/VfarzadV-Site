@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, MessageCircle, MapPin } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg
@@ -39,6 +40,7 @@ const InstagramIcon = ({ className }: { className?: string }) => (
 const contactMethods = [
   {
     title: "ایمیل",
+    titleEn: "Email",
     value: "farzadvatandoust.ps@gmail.com",
     icon: <Mail className="w-6 h-6 text-rose-500 dark:text-rose-400" />,
     href: "mailto:farzadvatandoust.ps@gmail.com",
@@ -47,6 +49,7 @@ const contactMethods = [
   },
   {
     title: "تلگرام",
+    titleEn: "Telegram",
     value: "@VfarzadV",
     icon: (
       <MessageCircle className="w-6 h-6 text-blue-500 dark:text-blue-400" />
@@ -57,6 +60,7 @@ const contactMethods = [
   },
   {
     title: "گیت‌هاب",
+    titleEn: "GitHub",
     value: "VfarzadV",
     icon: <GithubIcon className="w-6 h-6 text-gray-700 dark:text-gray-300" />,
     href: "https://github.com/VfarzadV",
@@ -65,6 +69,7 @@ const contactMethods = [
   },
   {
     title: "اینستاگرام",
+    titleEn: "Instagram",
     value: "@VfarzadV",
     icon: <InstagramIcon className="w-6 h-6 text-pink-500 dark:text-pink-400" />,
     href: "https://www.instagram.com/VfarzadV/",
@@ -73,12 +78,14 @@ const contactMethods = [
   },
 ];
 
-export default function Contact() {
+export default function Contact({ locale = "fa" }: { locale?: Locale }) {
+  const isEnglish = locale === "en";
+
   return (
     <section
       id="contact"
       className="relative pt-24 pb-8 px-6 overflow-hidden"
-      dir="rtl"
+      dir={isEnglish ? "ltr" : "rtl"}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-linear-to-r from-transparent via-gray-300 dark:via-white/20 to-transparent" />
       <div className="container mx-auto max-w-6xl relative z-10">
@@ -86,24 +93,29 @@ export default function Contact() {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl md:text-5xl font-black text-gray-900 dark:text-white"
           >
-            ارتباط با{" "}
+            {isEnglish ? "Get in " : "ارتباط با "}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-rose-500 to-purple-500 dark:from-rose-400 dark:to-purple-400">
-              من
+              {isEnglish ? "touch" : "من"}
             </span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.7,
+              delay: 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto font-light"
           >
-            برای پیشنهاد همکاری، توسعه پروژه‌های جدید یا صرفاً یک گپ دوستانه، از
-            طریق راه‌های زیر با من در تماس باشید.
+            {isEnglish
+              ? "For project inquiries, collaboration ideas, or just a friendly conversation, feel free to reach out."
+              : "برای پیشنهاد همکاری، توسعه پروژه‌های جدید یا صرفاً یک گپ دوستانه، از طریق راه‌های زیر با من در تماس باشید."}
           </motion.p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
@@ -115,8 +127,12 @@ export default function Contact() {
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.7,
+                delay: index * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={`group relative p-6 rounded-3xl backdrop-blur-xl bg-white/70 dark:bg-white/2 border border-gray-200/80 dark:border-white/10 transition-all duration-500 hover:-translate-y-2 ${method.border} flex flex-col items-center text-center shadow-sm dark:shadow-none`}
             >
               <div
@@ -126,7 +142,7 @@ export default function Contact() {
                 {method.icon}
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                {method.title}
+                {isEnglish ? method.titleEn : method.title}
               </h3>
               <p
                 className="max-w-full break-all text-gray-500 dark:text-gray-400 font-outfit text-sm group-hover:text-gray-900 dark:group-hover:text-white transition-colors"
@@ -145,16 +161,16 @@ export default function Contact() {
           className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-gray-200 dark:border-white/10 gap-4"
         >
           <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
-            <span>توسعه داده شده با</span>
+            <span>{isEnglish ? "Built with" : "توسعه داده شده با"}</span>
             <span className="text-rose-500 animate-pulse">❤️</span>
-            <span>توسط</span>
+            <span>{isEnglish ? "by" : "توسط"}</span>
             <span className="text-gray-900 dark:text-white font-bold">
               VfarzadV
             </span>
           </div>
           <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
             <MapPin className="w-4 h-4" />
-            <span>تهران</span>
+            <span>{isEnglish ? "Tehran, Iran" : "تهران"}</span>
           </div>
         </motion.footer>
       </div>

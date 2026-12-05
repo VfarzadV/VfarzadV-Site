@@ -2,10 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Layout, Palette, Wrench } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 
 const skillCategories = [
   {
     title: "زبان‌ها و فریم‌ورک‌ها",
+    titleEn: "Languages & frameworks",
     icon: <Layout className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
     skills: [
       "HTML",
@@ -21,6 +23,7 @@ const skillCategories = [
   },
   {
     title: "استایل‌دهی و طراحی",
+    titleEn: "Styling & design",
     icon: <Palette className="w-6 h-6 text-purple-600 dark:text-purple-400" />,
     skills: [
       "CSS",
@@ -37,6 +40,7 @@ const skillCategories = [
   },
   {
     title: "ابزارها، استیت و معماری",
+    titleEn: "Tools, state & architecture",
     icon: <Wrench className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />,
     skills: [
       "Zustand",
@@ -55,12 +59,14 @@ const skillCategories = [
   },
 ];
 
-export default function Skills() {
+export default function Skills({ locale = "fa" }: { locale?: Locale }) {
+  const isEnglish = locale === "en";
+
   return (
     <section
       id="skills"
       className="relative py-24 px-6 overflow-hidden transition-colors duration-300"
-      dir="rtl"
+      dir={isEnglish ? "ltr" : "rtl"}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-linear-to-r from-transparent via-gray-200 dark:via-white/20 to-transparent" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 bg-blue-500/5 rounded-full blur-[120px] -z-10 pointer-events-none" />
@@ -69,18 +75,19 @@ export default function Skills() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2 className="text-3xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">
-              مهارت‌ها و{" "}
+              {isEnglish ? "Skills & " : "مهارت‌ها و "}
               <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-emerald-600 dark:from-blue-400 dark:to-emerald-400">
-                تخصص‌های من
+                {isEnglish ? "expertise" : "تخصص‌های من"}
               </span>
             </h2>
             <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto font-light">
-              مجموعه‌ای از تکنولوژی‌ها و ابزارهایی که برای توسعه رابط‌های کاربری
-              مدرن و بهینه به کار می‌برم.
+              {isEnglish
+                ? "The technologies and tools I use to build modern, optimized user interfaces."
+                : "مجموعه‌ای از تکنولوژی‌ها و ابزارهایی که برای توسعه رابط‌های کاربری مدرن و بهینه به کار می‌برم."}
             </p>
           </motion.div>
         </div>
@@ -90,8 +97,12 @@ export default function Skills() {
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.7,
+                delay: index * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={`group relative p-8 rounded-3xl backdrop-blur-xl bg-white/80 dark:bg-white/2 border border-gray-200 dark:border-white/15 transition-all duration-500 hover:-translate-y-1 shadow-lg dark:shadow-none ${category.border} flex flex-col`}
             >
               <div
@@ -102,7 +113,7 @@ export default function Skills() {
                   {category.icon}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  {category.title}
+                  {isEnglish ? category.titleEn : category.title}
                 </h3>
               </div>
               <div className="flex flex-wrap gap-2.5">

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg
@@ -32,9 +33,16 @@ interface Project {
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
+  locale?: Locale;
 }
 
-export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+export default function ProjectModal({
+  project,
+  onClose,
+  locale = "fa",
+}: ProjectModalProps) {
+  const isEnglish = locale === "en";
+
   useEffect(() => {
     if (!project) return;
 
@@ -52,7 +60,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     <AnimatePresence>
       <div
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/80 backdrop-blur-md transition-colors duration-300"
-        dir="rtl"
+        dir={isEnglish ? "ltr" : "rtl"}
         onClick={(event) => {
           if (event.target === event.currentTarget) onClose();
         }}
@@ -96,7 +104,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         >
           <button
             onClick={onClose}
-            aria-label="بستن پنجره"
+            aria-label={isEnglish ? "Close dialog" : "بستن پنجره"}
             autoFocus
             className="absolute top-5 left-5 p-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/15 transition-all text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
           >
@@ -132,7 +140,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 rel="noreferrer"
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 text-white font-medium hover:from-blue-500 hover:to-indigo-500 transition-all shadow-lg shadow-blue-600/20"
               >
-                <span>مشاهده دمو</span>
+                <span>{isEnglish ? "Live demo" : "مشاهده دمو"}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
@@ -143,7 +151,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 rel="noreferrer"
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-800 dark:text-gray-200 font-medium hover:bg-gray-200 dark:hover:bg-white/15 transition-all"
               >
-                <span>سورس کد</span>
+                <span>{isEnglish ? "Source code" : "سورس کد"}</span>
                 <GithubIcon className="w-4 h-4" />
               </a>
             )}
